@@ -1,0 +1,42 @@
+PRO VISION STOCK - SYNCED VERSION (v2)
+=====================================
+What it does
+- Every phone, tablet or computer in the shop shows the same stock, sales and refunds.
+- Works offline: sales are saved on the device and sent automatically when internet returns.
+- OWNER: sets prices and stock, sells, refunds, voids, adds staff, sees profit and reports.
+- STAFF: can only SELL and REFUND items that were sold earlier (Returns tab). They cannot add stock,
+  change prices, edit products or void sales.
+- REPORTS: owner sees every person separately (sales, refunds, net, profit, full list of transactions).
+  Staff see only their own sales today.
+
+Install (10 minutes, cPanel)
+1. In cPanel > File Manager, open public_html and create a folder named  inventory
+2. Upload everything from this zip's "inventory" folder into it:
+   index.html, api.php, sw.js, manifest.webmanifest, icon-192.png, icon-512.png
+3. Open https://provision.rw/inventory/  (must be https; hosting must run PHP 7.4 or newer)
+4. First visit: create the OWNER account (name + PIN of 4 to 6 digits).
+5. More > Users > Add user: create each staff member with their own PIN.
+6. More > Import products: choose your website file data/store.json (or a CSV with columns
+   name, sku, barcode, category, cost, price, qty). Then set cost prices and quantities in Stock.
+7. On every device: open the address once while online, sign in, then "Add to Home screen"
+   (Chrome menu on Android / Share menu on iPhone). After that it opens like an app, even offline.
+
+Where the data lives
+- api.php stores data in a folder named pv-stock-data NEXT TO public_html (not public) when the host allows it,
+  otherwise in inventory/data (protected by .htaccess).
+- Open More as owner: a red warning appears if the data folder is readable from the internet. If you see it,
+  ask hosting support to block it or move it out of public_html.
+
+Good habits
+- More > Download full backup: do this weekly and keep the file safely (phone + email).
+- Each person signs in online once on each device. After that PIN works offline too.
+- If you remove a user they are locked out at next sync; their past sales stay in reports.
+- Changing a PIN on the server: More > Users > Reset PIN.
+
+Limits to know
+- If two devices sell the last unit at the same time while offline, stock can go to -1. It shows
+  "recount" in Stock; the owner fixes it with Count.
+- Staff price edits: owner is the only one who changes product prices. Staff can lower the price only if
+  owner turns on "Allow staff to give discounts".
+- Camera barcode scanning works in Chrome on Android. USB/Bluetooth scanners work everywhere.
+- Website link: keep this system separate at /inventory/. Later the website can read prices from it.
